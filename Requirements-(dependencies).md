@@ -10,6 +10,13 @@ Basic dependencies:
 * PythonLibs
 * OpenGL
 
+Required packages for Ubuntu
+````
+   sudo apt-get install libboost-iostreams1.58-dev libjpeg-dev liblzma-dev libjsoncpp-dev python3.5-dev \
+     libfreetype6-dev libboost-system-dev libboost-thread-dev libboost-python-dev  libsdl2-mixer-dev libsdl2-dev \
+     cmake
+````
+
 Optional (tools) dependencies:
 * DevIL (http://openil.sourceforge.net/)
 * libsquish (http://code.google.com/p/libsquish/) (see note)
