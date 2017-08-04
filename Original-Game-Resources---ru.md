@@ -92,3 +92,51 @@
 *.qm - текстовые квесты.
 
 Подробнее - [QM](https://github.com/ObKo/OpenSR/blob/master/QM/)
+
+# Распаковка и подкладывание ресурсов игре
+
+## Dat файлы
+
+При условии что мы делаем не shadow build, находимся в директории с исходниками, а оригинальные файлы игры находятся в `../OpenSrData`.
+
+````
+tools/DATTools/opensr-dat-convert hd ../OpenSrData/cfg/CacheData.dat data/CacheData.dat
+tools/DATTools/opensr-dat-convert d  ../OpenSrData/cfg/Rus.dat       data/rus.dat
+tools/DATTools/opensr-dat-convert d  ../OpenSrData/cfg/Main.dat      data/main.dat
+````
+
+## Файлы ресурсов, музыки (pkg файлы)
+
+Распаковываются с помощью утилиты `tools/ResourceViewer/opensr-resourceviewer`. Всё должно сложиться в директорию ./data/DATA И выглядеть примерно так:
+
+````
+➜  OpenSr git:(rework3) ✗ find -L ./data/DATA -maxdepth 1 |sort
+...
+./data/DATA
+./data/DATA/Asteroid
+./data/DATA/Atm
+./data/DATA/BGObj
+./data/DATA/bv.dat
+./data/DATA/Captain
+./data/DATA/City
+./data/DATA/Comet
+./data/DATA/Cursor
+./data/DATA/FormAbout
+./data/DATA/FormAbout2
+./data/DATA/FormAchievements
+./data/DATA/FormGalaxy2
+./data/DATA/FormGameSet2
+./data/DATA/FormGoods2
+./data/DATA/FormIntro2
+./data/DATA/FormLoad2
+./data/DATA/FormLoadAB
+./data/DATA/FormLoadQuest
+./data/DATA/FormLoadRobot
+./data/DATA/FormMain2
+./data/DATA/FormMain3
+./data/DATA/FormNote
+./data/DATA/FormOptions2
+....
+````
+
+Пока не все файлы `*.pkg` используются. Распаковку стоит начать с `common`, `english`, `ships`, `forms`, `items`, `mainmenu`.
